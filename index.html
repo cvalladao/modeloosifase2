@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DNS pelo Modelo OSI — Ida e Volta</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">◈</span>
+    <span class="brand-name">DNS pelo Modelo OSI</span>
+  </div>
+  <div class="brand-sub">Acompanhe a consulta DNS descendo e subindo as 7 camadas</div>
+</header>
+
+<main class="layout">
+
+  <!-- ═══ COLUNA ESQUERDA — PC + camadas ═══ -->
+  <section class="machine-col" id="colClient">
+    <div class="machine-label">SEU COMPUTADOR</div>
+    <div class="machine-box" id="pcBox">
+      <div class="machine-icon">💻</div>
+      <div class="machine-name">PC / App</div>
+    </div>
+
+    <div class="layers-stack" id="stackClient">
+      <!-- camadas geradas por JS -->
+    </div>
+  </section>
+
+  <!-- ═══ COLUNA CENTRAL — cabo / rede ═══ -->
+  <section class="wire-col">
+    <div class="wire-top-label">INTERNET</div>
+
+    <div class="wire-area" id="wireArea">
+      <!-- pacote animado gerado por JS -->
+      <div class="packet-dot" id="packetDot"></div>
+      <div class="wire-line"></div>
+      <div class="routers-row">
+        <div class="router-node" title="Roteador local">⬡</div>
+        <div class="router-node" title="ISP">⬡</div>
+        <div class="router-node" title="Root/TLD">⬡</div>
+      </div>
+      <div class="wire-label-bottom">bits no fio</div>
+    </div>
+
+    <!-- Painel de info do passo atual -->
+    <div class="info-panel" id="infoPanel">
+      <div class="info-step-num" id="infoNum">—</div>
+      <div class="info-title" id="infoTitle">Pressione Enter para começar</div>
+      <div class="info-desc"  id="infoDesc">A consulta DNS vai descer as 7 camadas do seu PC, cruzar a rede e subir as 7 camadas do servidor DNS — depois fazer o caminho inverso com a resposta.</div>
+      <div class="info-pdu"   id="infoPDU"></div>
+      <div class="nav-row">
+        <kbd class="key-hint">↵ Enter</kbd>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        <span class="step-count" id="stepCount">0 / 16</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ COLUNA DIREITA — servidor DNS + camadas ═══ -->
+  <section class="machine-col right" id="colServer">
+    <div class="machine-label">SERVIDOR DNS</div>
+    <div class="machine-box" id="dnsBox">
+      <div class="machine-icon">🖥️</div>
+      <div class="machine-name">DNS Server</div>
+    </div>
+
+    <div class="layers-stack right" id="stackServer">
+      <!-- camadas geradas por JS -->
+    </div>
+  </section>
+
+</main>
+
+<!-- legenda PDU -->
+<footer class="foot">
+  <div class="pdu-legend">
+    <span class="pdu-pill app">Mensagem DNS</span>
+    <span class="arrow-small">→</span>
+    <span class="pdu-pill transport">Segmento UDP</span>
+    <span class="arrow-small">→</span>
+    <span class="pdu-pill network">Pacote IP</span>
+    <span class="arrow-small">→</span>
+    <span class="pdu-pill datalink">Quadro Ethernet</span>
+    <span class="arrow-small">→</span>
+    <span class="pdu-pill physical">Bits</span>
+  </div>
+  <div class="foot-hint">Cada camada <strong>adiciona um envelope</strong> na ida • e <strong>remove</strong> na volta</div>
+</footer>
+
+<script src="sim.js"></script>
+</body>
+</html>
